@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "docreconstruct-gemma4": {
+      "command": "E:\\ocr\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "docreconstruct.cli", "mcp"],
+      "env": {
+        "GEMMA4_API_BASE": "http://localhost:11434/v1",
+        "GEMMA4_MODEL": "gemma4:e2b"
+      }
+    }
+  }
+}

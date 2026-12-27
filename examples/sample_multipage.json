@@ -1,0 +1,151 @@
+{
+  "pages": [
+    {
+      "page_number": 1,
+      "width": 612,
+      "height": 792,
+      "blocks": [
+        {
+          "id": "p1_hdr",
+          "label": "paragraph",
+          "text": "Quarterly Engineering Report 2026",
+          "bbox": [50, 20, 560, 42]
+        },
+        {
+          "id": "p1_title",
+          "label": "title",
+          "text": "Layout-Aware OCR Reconstruction Benchmark",
+          "bbox": [50, 75, 560, 115],
+          "font_size": 22
+        },
+        {
+          "id": "p1_c1",
+          "label": "paragraph",
+          "text": "Our evaluation pipeline processes multi-page PDFs with deterministic geometry before calling a cloud VLM on ambiguous seams.",
+          "bbox": [50, 140, 290, 280],
+          "font_size": 11
+        },
+        {
+          "id": "p1_c2",
+          "label": "paragraph",
+          "text": "We compare borderless table clustering and conservative de-hyphenation across an end-to-end benchmark[1] using the proposed algo-",
+          "bbox": [320, 140, 560, 280],
+          "font_size": 11
+        },
+        {
+          "id": "p1_fn",
+          "label": "footnote",
+          "text": "[1] Benchmark contains 120 scanned technical reports.",
+          "bbox": [50, 680, 560, 705],
+          "font_size": 8
+        },
+        {
+          "id": "p1_pn",
+          "label": "paragraph",
+          "text": "Page 1 of 3",
+          "bbox": [480, 742, 560, 762]
+        }
+      ]
+    },
+    {
+      "page_number": 2,
+      "width": 612,
+      "height": 792,
+      "blocks": [
+        {
+          "id": "p2_hdr",
+          "label": "paragraph",
+          "text": "Quarterly Engineering Report 2026",
+          "bbox": [50, 20, 560, 42]
+        },
+        {
+          "id": "p2_cont",
+          "label": "paragraph",
+          "text": "rithm that preserves compound hyphens such as self-attention and end-to-end.",
+          "bbox": [50, 100, 560, 160],
+          "font_size": 11
+        },
+        {
+          "id": "p2_h2",
+          "label": "heading",
+          "text": "2.1 Borderless Revenue Table",
+          "bbox": [50, 190, 400, 220],
+          "font_size": 14,
+          "heading_level": 2
+        },
+        {
+          "id": "p2_borderless",
+          "label": "table",
+          "bbox": [50, 235, 500, 340],
+          "spans": [
+            {"text": "Item", "bbox": [50, 240, 100, 255]},
+            {"text": "Q1", "bbox": [240, 240, 270, 255]},
+            {"text": "Q2", "bbox": [410, 240, 440, 255]},
+            {"text": "Alpha", "bbox": [50, 270, 110, 285]},
+            {"text": "$100", "bbox": [240, 270, 290, 285]},
+            {"text": "$200", "bbox": [410, 270, 460, 285]},
+            {"text": "Beta", "bbox": [50, 300, 100, 315]},
+            {"text": "$400", "bbox": [410, 300, 460, 315]}
+          ]
+        },
+        {
+          "id": "p2_tbl1",
+          "label": "table",
+          "bbox": [50, 400, 550, 540],
+          "table": {
+            "header_rows": 1,
+            "rows": [
+              ["Model", "F1", "Latency"],
+              ["Baseline", "88.4%", "140ms"],
+              ["HybridVLM", "95.2%", {"text": "blurry", "occluded": true}]
+            ]
+          }
+        },
+        {
+          "id": "p2_pn",
+          "label": "paragraph",
+          "text": "Page 2 of 3",
+          "bbox": [480, 742, 560, 762]
+        }
+      ]
+    },
+    {
+      "page_number": 3,
+      "width": 612,
+      "height": 792,
+      "blocks": [
+        {
+          "id": "p3_hdr",
+          "label": "paragraph",
+          "text": "Quarterly Engineering Report 2026",
+          "bbox": [50, 20, 560, 42]
+        },
+        {
+          "id": "p3_tbl2",
+          "label": "table",
+          "bbox": [50, 100, 550, 220],
+          "table": {
+            "header_rows": 1,
+            "rows": [
+              ["Model", "F1", "Latency"],
+              ["FullVLM", "95.6%", "920ms"]
+            ]
+          }
+        },
+        {
+          "id": "p3_end",
+          "label": "paragraph",
+          "text": "Results demonstrate that deterministic post-processing cuts hallucination rates to zero.",
+          "bbox": [50, 260, 560, 310],
+          "font_size": 11
+        },
+        {
+          "id": "p3_pn",
+          "label": "paragraph",
+          "text": "Page 3 of 3",
+          "bbox": [480, 742, 560, 762]
+        }
+      ]
+    }
+  ]
+}

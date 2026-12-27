@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>sample_multipage</title>
+  <style>
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --header-bg: #eef2ff; --header-accent: #4f46e5; --header-border: #c7d2fe;
+  --context-bg: #ffffff; --context-accent: #0284c7; --context-border: #cbd5e1;
+  --table-bg: #ecfdf5; --table-accent: #059669; --table-border: #86efac; --table-head: #047857;
+  --footer-bg: #fff1f2; --footer-accent: #e11d48; --footer-border: #fecdd3;
+  --fn-bg: #fffbeb; --fn-accent: #d97706; --fn-border: #fde68a;
+  --cap-bg: #f5f3ff; --cap-accent: #7c3aed; --cap-border: #ddd6fe;
+  --side-bg: #fdf4ff; --side-accent: #c026d3; --side-border: #f5d0fe;
+  --warn-bg: #fff7ed; --warn-accent: #ea580c; --warn-border: #fed7aa;
+  --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #1e293b;
+  --header-bg: rgba(79, 70, 229, 0.14); --header-accent: #818cf8; --header-border: rgba(129, 140, 248, 0.35);
+  --context-bg: #0f172a; --context-accent: #38bdf8; --context-border: rgba(56, 189, 248, 0.25);
+  --table-bg: rgba(5, 150, 105, 0.11); --table-accent: #34d399; --table-border: rgba(52, 211, 153, 0.38); --table-head: #065f46;
+  --footer-bg: rgba(225, 29, 72, 0.13); --footer-accent: #fb7185; --footer-border: rgba(251, 113, 133, 0.32);
+  --fn-bg: rgba(217, 119, 6, 0.12); --fn-accent: #fbbf24; --fn-border: rgba(251, 191, 36, 0.30);
+  --cap-bg: rgba(124, 58, 237, 0.12); --cap-accent: #a78bfa; --cap-border: rgba(167, 139, 250, 0.30);
+  --side-bg: rgba(192, 38, 211, 0.12); --side-accent: #e879f9; --side-border: rgba(232, 121, 249, 0.30);
+  --warn-bg: rgba(234, 88, 12, 0.13); --warn-accent: #fb923c; --warn-border: rgba(251, 146, 60, 0.35);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Kannada", system-ui, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.7;
+}
+.container { max-width: 1360px; margin: 0 auto; padding: 24px 24px 64px; }
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 18px 22px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; box-shadow: var(--shadow); margin-bottom: 16px;
+}
+.brand { display: flex; flex-direction: column; gap: 2px; }
+.brand h1 { margin: 0; font-size: 1.25rem; letter-spacing: -0.02em; }
+.brand span { font-size: 0.84rem; color: var(--muted); }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.stat-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 14px; box-shadow: var(--shadow);
+}
+.stat-card .k { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+.stat-card .v { font-size: 1.3rem; font-weight: 700; margin-top: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.filter-btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; transition: all .15s ease;
+}
+.filter-btn:hover { transform: translateY(-1px); }
+.filter-btn.inactive { opacity: 0.38; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+/* Single consolidated bands for Header, Footer, Warnings */
+.zone-band {
+  border-radius: 14px; padding: 14px 20px; margin-bottom: 18px;
+  border: 1px solid var(--border); border-left-width: 5px; box-shadow: var(--shadow);
+}
+.zone-header { background: var(--header-bg); border-color: var(--header-border); border-left-color: var(--header-accent); }
+.zone-footer { background: var(--footer-bg); border-color: var(--footer-border); border-left-color: var(--footer-accent); }
+.zone-warning { background: var(--warn-bg); border-color: var(--warn-border); border-left-color: var(--warn-accent); }
+
+/* Single continuous stretched sheet for the whole document body */
+.zone-sheet {
+  background: var(--context-bg);
+  border: 1px solid var(--context-border);
+  border-top: 4px solid var(--context-accent);
+  border-radius: 16px;
+  padding: 26px 36px 34px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+  width: 100%;
+}
+@media (max-width: 720px) { .zone-sheet { padding: 18px 18px 24px; } }
+.sheet-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding-bottom: 14px; margin-bottom: 22px; border-bottom: 1px solid var(--border);
+}
+.flow-body { max-width: none; width: 100%; }
+.flow-title {
+  margin: 0 0 18px; font-size: 1.85rem; line-height: 1.25; letter-spacing: -0.025em;
+  color: var(--text); border-bottom: 2px solid var(--context-border); padding-bottom: 10px;
+}
+.flow-heading {
+  margin: 28px 0 10px; line-height: 1.3; letter-spacing: -0.015em; color: var(--context-accent);
+}
+h2.flow-heading { font-size: 1.35rem; }
+h3.flow-heading { font-size: 1.15rem; }
+.flow-p {
+  margin: 0 0 14px; font-size: 0.99rem; line-height: 1.72; color: var(--text);
+  white-space: pre-wrap; word-break: break-word;
+}
+.flow-p.is-bold { font-weight: 700; }
+.flow-p.is-italic { font-style: italic; }
+.flow-list { margin: 0 0 16px; padding-left: 24px; }
+.flow-list li { margin-bottom: 6px; line-height: 1.68; }
+.stitch-tag {
+  display: inline-block; font-size: 0.68rem; font-weight: 700; padding: 1px 6px;
+  border-radius: 999px; background: rgba(2, 132, 199, 0.14); color: var(--context-accent);
+  vertical-align: middle; margin-left: 4px;
+}
+
+/* Inline real styled tables inside the continuous flow */
+.flow-table-wrap {
+  margin: 22px 0; border-radius: 12px; border: 1px solid var(--table-border);
+  background: var(--table-bg); overflow: hidden; width: 100%;
+}
+.flow-table-cap {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 14px; border-bottom: 1px solid var(--table-border);
+}
+.tbl-cap-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tbl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tbl-filter {
+  background: var(--surface); color: var(--text); border: 1px solid var(--table-border);
+  border-radius: 8px; padding: 4px 9px; font-size: 0.78rem; width: 135px;
+}
+.tbl-btn {
+  border: 1px solid var(--table-border); background: var(--surface); color: var(--table-accent);
+  border-radius: 7px; padding: 3px 9px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+}
+.tbl-btn:hover { background: var(--table-head); color: #fff; border-color: var(--table-head); }
+.tbl-dims { font-size: 0.74rem; font-weight: 700; color: var(--table-accent); }
+.tbl-meta {
+  font-size: 0.72rem; padding: 2px 8px; border-radius: 999px;
+  background: rgba(5, 150, 105, 0.15); color: var(--table-accent); font-weight: 600;
+}
+.table-scroll { overflow: auto; max-height: 540px; background: var(--surface); width: 100%; }
+.data-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.92rem; }
+.data-table thead th {
+  position: sticky; top: 0; z-index: 2;
+  background: var(--table-head); color: #ffffff; text-align: left;
+  padding: 10px 14px; font-weight: 600; border-right: 1px solid rgba(255,255,255,0.18);
+  border-bottom: 2px solid var(--table-border); white-space: nowrap;
+}
+.data-table thead th:last-child { border-right: none; }
+.data-table tbody td, .data-table tbody th {
+  padding: 9px 14px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
+  vertical-align: top; transition: background .12s ease;
+}
+.data-table.is-compact thead th,
+.data-table.is-compact tbody td,
+.data-table.is-compact tbody th { padding: 4px 9px; font-size: 0.84rem; }
+.data-table tbody td:last-child, .data-table tbody th:last-child { border-right: none; }
+.data-table tbody tr:nth-child(even) { background: rgba(5, 150, 105, 0.045); }
+.data-table tbody tr:hover { background: rgba(5, 150, 105, 0.11); }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.align-left { text-align: left; }
+.align-right { text-align: right; }
+.align-center { text-align: center; }
+.num-cell { font-variant-numeric: tabular-nums; font-family: ui-monospace, "Cascadia Code", "Segoe UI", monospace; font-size: 0.88em; white-space: nowrap; }
+.span-cell { background: rgba(5, 150, 105, 0.08); font-weight: 600; }
+.empty-cell { color: var(--muted); opacity: 0.45; font-style: italic; }
+
+/* Subtle inline footnotes / captions / sidebars */
+.inline-note {
+  margin: 10px 0 16px; padding: 8px 14px; border-radius: 8px;
+  font-size: 0.88rem; border-left: 3px solid var(--border);
+}
+.zone-footnote { background: var(--fn-bg); border-left-color: var(--fn-accent); }
+.zone-caption { background: var(--cap-bg); border-left-color: var(--cap-accent); }
+.zone-sidebar { background: var(--side-bg); border-left-color: var(--side-accent); }
+.note-tag {
+  font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+  margin-right: 6px;
+}
+.tag-footnote { color: var(--fn-accent); }
+.tag-caption { color: var(--cap-accent); }
+.tag-sidebar { color: var(--side-accent); }
+
+.zone-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.zone-pill {
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; padding: 3px 9px;
+  border-radius: 999px; color: #ffffff;
+}
+.pill-header { background: #4f46e5; }
+.pill-context { background: #0284c7; }
+.pill-table { background: #059669; }
+.pill-footer { background: #e11d48; }
+.pill-warning { background: #ea580c; }
+.meta-badge {
+  font-size: 0.72rem; padding: 2px 8px; border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18); color: var(--muted); font-weight: 600;
+}
+.page-chip {
+  display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 1px 8px; border-radius: 6px;
+  background: rgba(79, 70, 229, 0.15); color: var(--header-accent); margin-right: 6px;
+}
+.page-chip-footer { background: rgba(225, 29, 72, 0.15); color: var(--footer-accent); }
+.strip-list { display: flex; flex-direction: column; gap: 5px; font-size: 0.9rem; }
+.marker { padding: 1px 6px; border-radius: 6px; font-weight: 700; font-size: 0.85em; }
+.marker-illegible { background: rgba(239, 68, 68, 0.16); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.4); }
+.marker-uncertain { background: rgba(245, 158, 11, 0.16); color: #b45309; border: 1px solid rgba(245, 158, 11, 0.4); }
+.warning-list { margin: 4px 0 0; padding-left: 20px; font-size: 0.88rem; }
+.warn-kind { font-weight: 700; color: var(--warn-accent); }
+.split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 960px) { .split-grid { grid-template-columns: 1fr; } }
+.col-heading {
+  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+  font-weight: 700; margin: 0 0 10px;
+}
+.notice-banner {
+  padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 0.88rem;
+  background: var(--fn-bg); border: 1px solid var(--fn-border); color: var(--text);
+}
+.btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  padding: 7px 14px; border-radius: 10px; font-weight: 600; font-size: 0.84rem; cursor: pointer;
+}
+.btn-primary { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+.btn-primary:hover { background: #4338ca; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <h1>sample_multipage</h1>
+        <span>Unified stretched document view · Header, continuous Context + Tables, Footer &amp; Warnings</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" onclick="toggleTheme()">Light / Dark</button>
+        <button class="btn btn-primary" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="k">Pages</div><div class="v">3</div></div>
+      <div class="stat-card"><div class="k">Noise Stripped</div><div class="v">6</div></div>
+      <div class="stat-card"><div class="k">Para Merges</div><div class="v">1</div></div>
+      <div class="stat-card"><div class="k">Table Merges</div><div class="v">1</div></div>
+      <div class="stat-card"><div class="k">De-hyphenated</div><div class="v">1</div></div>
+      <div class="stat-card"><div class="k">Warnings</div><div class="v">1</div></div>
+    </div>
+
+    <div class="legend" id="zone-filters">
+      <button class="filter-btn" data-target="header" onclick="toggleZone(this)"><span class="dot" style="background:#4f46e5"></span>Headers</button>
+      <button class="filter-btn" data-target="context" onclick="toggleZone(this)"><span class="dot" style="background:#0284c7"></span>Context / Body</button>
+      <button class="filter-btn" data-target="table" onclick="toggleZone(this)"><span class="dot" style="background:#059669"></span>Tables</button>
+      <button class="filter-btn" data-target="aux" onclick="toggleZone(this)"><span class="dot" style="background:#d97706"></span>Footnotes / Captions</button>
+      <button class="filter-btn" data-target="footer" onclick="toggleZone(this)"><span class="dot" style="background:#e11d48"></span>Footers &amp; Page #</button>
+      <button class="filter-btn" data-target="warning" onclick="toggleZone(this)"><span class="dot" style="background:#ea580c"></span>Warnings</button>
+    </div>
+
+    <main id="doc-content">
+      <div class="split-grid">  <div><h2 class="col-heading">Original Reconstructed</h2><section class="zone-band zone-header" data-zone="header">  <div class="zone-bar"><span class="zone-pill pill-header">STRIPPED HEADERS</span>  <span class="meta-badge">1 unique · 3 total stripped</span></div>  <div class="strip-list"><div class="strip-item"><span class="page-chip">p. 1–3 (3×)</span> Quarterly Engineering Report 2026</div></div></section>
+<article class="zone-sheet zone-context" data-zone="context">  <div class="sheet-bar">    <span class="zone-pill pill-context">CONTEXT &amp; DOCUMENT FLOW</span>    <span class="meta-badge">5 text blocks · 2 tables · continuous layout</span>  </div>  <div class="flow-body"><h1 class="flow-title" id="blk-p1_title">Layout-Aware OCR Reconstruction Benchmark</h1><p class="flow-p" id="blk-p1_c1">Our evaluation pipeline processes multi-page PDFs with deterministic geometry before calling a cloud VLM on ambiguous seams.</p><p class="flow-p" id="blk-p1_c2">We compare borderless table clustering and conservative de-hyphenation across an end-to-end benchmark[1] using the proposed algorithm that preserves compound hyphens such as self-attention and end-to-end. <span class="stitch-tag" title="Stitched cleanly across pages">p.1→2</span></p><aside class="inline-note zone-footnote" data-zone="aux"><span class="note-tag tag-footnote">Footnote</span> [1] Benchmark contains 120 scanned technical reports.</aside><h2 class="flow-heading" id="blk-p2_h2">2.1 Borderless Revenue Table</h2><figure class="flow-table-wrap zone-table" data-zone="table" id="blk-p2_borderless">
+  <figcaption class="flow-table-cap">
+    <div class="tbl-cap-left">
+      <span class="zone-pill pill-table">TABLE</span>
+      <span class="tbl-dims">3 × 3</span> <span class="tbl-meta">borderless · x-axis</span>
+    </div>
+    <div class="tbl-actions">
+      
+      <button type="button" class="tbl-btn" onclick="toggleCompactTable(this)" title="Toggle compact view">Compact</button>
+      <button type="button" class="tbl-btn" onclick="copyTableAs(this, 'md')" title="Copy aligned Markdown">Copy MD</button>
+      <button type="button" class="tbl-btn" onclick="copyTableAs(this, 'html')" title="Copy formatted HTML">Copy HTML</button>
+      <button type="button" class="tbl-btn" onclick="downloadTableCsv(this)" title="Download CSV">CSV</button>
+    </div>
+  </figcaption>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th class="align-left">Item</th>
+          <th class="align-right num-cell">Q1</th>
+          <th class="align-right num-cell">Q2</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="align-left">Alpha</td>
+          <td class="align-right num-cell">$100</td>
+          <td class="align-right num-cell">$200</td>
+        </tr>
+        <tr>
+          <td class="align-left">Beta</td>
+          <td class="align-right num-cell"><span class="empty-cell">∅</span></td>
+          <td class="align-right num-cell">$400</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</figure><figure class="flow-table-wrap zone-table" data-zone="table" id="blk-p2_tbl1">
+  <figcaption class="flow-table-cap">
+    <div class="tbl-cap-left">
+      <span class="zone-pill pill-table">TABLE</span>
+      <span class="tbl-dims">4 × 3</span> <span class="tbl-meta">merged p.2→3</span> <span class="tbl-meta">1 dup header dropped</span>
+    </div>
+    <div class="tbl-actions">
+      <input type="search" class="tbl-filter" placeholder="Filter rows…" oninput="filterTableRows(this)" />
+      <button type="button" class="tbl-btn" onclick="toggleCompactTable(this)" title="Toggle compact view">Compact</button>
+      <button type="button" class="tbl-btn" onclick="copyTableAs(this, 'md')" title="Copy aligned Markdown">Copy MD</button>
+      <button type="button" class="tbl-btn" onclick="copyTableAs(this, 'html')" title="Copy formatted HTML">Copy HTML</button>
+      <button type="button" class="tbl-btn" onclick="downloadTableCsv(this)" title="Download CSV">CSV</button>
+    </div>
+  </figcaption>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th class="align-left">Model</th>
+          <th class="align-right num-cell">F1</th>
+          <th class="align-left">Latency</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="align-left">Baseline</td>
+          <td class="align-right num-cell">88.4%</td>
+          <td class="align-left">140ms</td>
+        </tr>
+        <tr>
+          <td class="align-left">HybridVLM</td>
+          <td class="align-right num-cell">95.2%</td>
+          <td class="align-left"><span class="marker marker-illegible">[ILLEGIBLE]</span></td>
+        </tr>
+        <tr>
+          <td class="align-left">FullVLM</td>
+          <td class="align-right num-cell">95.6%</td>
+          <td class="align-left">920ms</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</figure><p class="flow-p" id="blk-p3_end">Results demonstrate that deterministic post-processing cuts hallucination rates to zero.</p></div></article>
+<section class="zone-band zone-footer" data-zone="footer">  <div class="zone-bar"><span class="zone-pill pill-footer">STRIPPED FOOTERS &amp; PAGE NUMBERS</span>  <span class="meta-badge">3 total stripped</span></div>  <div class="strip-list"><div class="strip-item"><span class="page-chip page-chip-footer">page #</span> Page 1 of 3, Page 2 of 3, Page 3 of 3</div></div></section>
+<details class="zone-band zone-warning" data-zone="warning" open>  <summary class="zone-bar" style="cursor:pointer; margin-bottom:6px;">    <span class="zone-pill pill-warning">PARSING WARNINGS</span>    <span class="meta-badge">1 item(s)</span>  </summary>  <ul class="warning-list"><li><span class="warn-kind">illegible</span> <span class="meta-badge">p.2,3</span> <code>p2_tbl1</code> Illegible table cell at row 2, col 2.</li></ul></details></div>  <div><h2 class="col-heading">Translated · Braille (English Grade-1) (⠃⠗⠁⠊⠇⠇⠑) (deterministic)</h2><section class="zone-band zone-header" data-zone="header">  <div class="zone-bar"><span class="zone-pill pill-header">STRIPPED HEADERS</span>  <span class="meta-badge">1 unique · 3 total stripped</span></div>  <div class="strip-list"><div class="strip-item"><span class="page-chip">p. 1–3 (3×)</span> ⠠⠟⠥⠁⠗⠞⠑⠗⠇⠽ ⠠⠑⠝⠛⠊⠝⠑⠑⠗⠊⠝⠛ ⠠⠗⠑⠏⠕⠗⠞ ⠼⠃⠚⠃⠋</div></div></section>
+<article class="zone-sheet zone-context" data-zone="context">  <div class="sheet-bar">    <span class="zone-pill pill-context">CONTEXT &amp; DOCUMENT FLOW</span>    <span class="meta-badge">5 text blocks · 2 tables · continuous layout</span>  </div>  <div class="flow-body"><h1 class="flow-title" id="blk-p1_title">⠠⠇⠁⠽⠕⠥⠞⠤⠠⠁⠺⠁⠗⠑ ⠠⠕⠠⠉⠠⠗ ⠠⠗⠑⠉⠕⠝⠎⠞⠗⠥⠉⠞⠊⠕⠝ ⠠⠃⠑⠝⠉⠓⠍⠁⠗⠅</h1><p class="flow-p" id="blk-p1_c1">⠠⠕⠥⠗ ⠑⠧⠁⠇⠥⠁⠞⠊⠕⠝ ⠏⠊⠏⠑⠇⠊⠝⠑ ⠏⠗⠕⠉⠑⠎⠎⠑⠎ ⠍⠥⠇⠞⠊⠤⠏⠁⠛⠑ ⠠⠏⠠⠙⠠⠋⠎ ⠺⠊⠞⠓ ⠙⠑⠞⠑⠗⠍⠊⠝⠊⠎⠞⠊⠉ ⠛⠑⠕⠍⠑⠞⠗⠽ ⠃⠑⠋⠕⠗⠑ ⠉⠁⠇⠇⠊⠝⠛ ⠁ ⠉⠇⠕⠥⠙ ⠠⠧⠠⠇⠠⠍ ⠕⠝ ⠁⠍⠃⠊⠛⠥⠕⠥⠎ ⠎⠑⠁⠍⠎⠲</p><p class="flow-p" id="blk-p1_c2">⠠⠺⠑ ⠉⠕⠍⠏⠁⠗⠑ ⠃⠕⠗⠙⠑⠗⠇⠑⠎⠎ ⠞⠁⠃⠇⠑ ⠉⠇⠥⠎⠞⠑⠗⠊⠝⠛ ⠁⠝⠙ ⠉⠕⠝⠎⠑⠗⠧⠁⠞⠊⠧⠑ ⠙⠑⠤⠓⠽⠏⠓⠑⠝⠁⠞⠊⠕⠝ ⠁⠉⠗⠕⠎⠎ ⠁⠝ ⠑⠝⠙⠤⠞⠕⠤⠑⠝⠙ ⠃⠑⠝⠉⠓⠍⠁⠗⠅[⠼⠁] ⠥⠎⠊⠝⠛ ⠞⠓⠑ ⠏⠗⠕⠏⠕⠎⠑⠙ ⠁⠇⠛⠕⠗⠊⠞⠓⠍ ⠞⠓⠁⠞ ⠏⠗⠑⠎⠑⠗⠧⠑⠎ ⠉⠕⠍⠏⠕⠥⠝⠙ ⠓⠽⠏⠓⠑⠝⠎ ⠎⠥⠉⠓ ⠁⠎ ⠎⠑⠇⠋⠤⠁⠞⠞⠑⠝⠞⠊⠕⠝ ⠁⠝⠙ ⠑⠝⠙⠤⠞⠕⠤⠑⠝⠙⠲ <span class="stitch-tag" title="Stitched cleanly across pages">p.1→2</span></p><aside class="inline-note zone-footnote" data-zone="aux"><span class="note-tag tag-footnote">Footnote</span> [⠼⠁] ⠠⠃⠑⠝⠉⠓⠍⠁⠗⠅ ⠉⠕⠝⠞⠁⠊⠝⠎ ⠼⠁⠃⠚ ⠎⠉⠁⠝⠝⠑⠙ ⠞⠑⠉⠓⠝⠊⠉⠁⠇ ⠗⠑⠏⠕⠗⠞⠎⠲</aside><h2 class="flow-heading" id="blk-p2_h2">⠼⠃⠲⠁ ⠠⠃⠕⠗⠙⠑⠗⠇⠑⠎⠎ ⠠⠗⠑⠧⠑⠝⠥⠑ ⠠⠞⠁⠃⠇⠑</h2><figure class="flow-table-wrap zone-table" data-zone="table" id="blk-p2_borderless">
+  <figcaption class="flow-table-cap">
+    <div class="tbl-cap-left">
+      <span class="zone-pill pill-table">TABLE</span>
+      <span class="tbl-dims">3 × 3</span> <span class="tbl-meta">borderless · x-axis</span>
+    </div>
+    <div class="tbl-actions">
+      
+      <button type="button" class="tbl-btn" onclick="toggleCompactTable(this)" title="Toggle compact view">Compact</button>
+      <button type="button" class="tbl-btn" onclick="copyTableAs(this, 'md')" title="Copy aligned Markdown">Copy MD</button>
+      <button type="button" class="tbl-btn" onclick="copyTableAs(this, 'html')" title="Copy formatted HTML">Copy HTML</button>
+      <button type="button" class="tbl-btn" onclick="downloadTableCsv(this)" title="Download CSV">CSV</button>
+    </div>
+  </figcaption>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th class="align-left">⠠⠊⠞⠑⠍</th>
+          <th class="align-left">⠠⠟⠼⠁</th>
+          <th class="align-left">⠠⠟⠼⠃</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="align-left">⠠⠁⠇⠏⠓⠁</td>
+          <td class="align-left">$⠼⠁⠚⠚</td>
+          <td class="align-left">$⠼⠃⠚⠚</td>
+        </tr>
+        <tr>
+          <td class="align-left">⠠⠃⠑⠞⠁</td>
+          <td class="align-left"><span class="empty-cell">∅</span></td>
+          <td class="align-left">$⠼⠙⠚⠚</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</figure><figure class="flow-table-wrap zone-table" data-zone="table" id="blk-p2_tbl1">
+  <figcaption class="flow-table-cap">
+    <div class="tbl-cap-left">
+      <span class="zone-pill pill-table">TABLE</span>
+      <span class="tbl-dims">4 × 3</span> <span class="tbl-meta">merged p.2→3</span> <span class="tbl-meta">1 dup header dropped</span>
+    </div>
+    <div class="tbl-actions">
+      <input type="search" class="tbl-filter" placeholder="Filter rows…" oninput="filterTableRows(this)" />
+      <button type="button" class="tbl-btn" onclick="toggleCompactTable(this)" title="Toggle compact view">Compact</button>
+      <button type="button" class="tbl-btn" onclick="copyTableAs(this, 'md')" title="Copy aligned Markdown">Copy MD</button>
+      <button type="button" class="tbl-btn" onclick="copyTableAs(this, 'html')" title="Copy formatted HTML">Copy HTML</button>
+      <button type="button" class="tbl-btn" onclick="downloadTableCsv(this)" title="Download CSV">CSV</button>
+    </div>
+  </figcaption>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th class="align-left">⠠⠍⠕⠙⠑⠇</th>
+          <th class="align-left">⠠⠋⠼⠁</th>
+          <th class="align-left">⠠⠇⠁⠞⠑⠝⠉⠽</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="align-left">⠠⠃⠁⠎⠑⠇⠊⠝⠑</td>
+          <td class="align-left">⠼⠓⠓⠲⠙%</td>
+          <td class="align-left">⠼⠁⠙⠚⠍⠎</td>
+        </tr>
+        <tr>
+          <td class="align-left">⠠⠓⠽⠃⠗⠊⠙⠠⠧⠠⠇⠠⠍</td>
+          <td class="align-left">⠼⠊⠑⠲⠃%</td>
+          <td class="align-left">[⠠⠊⠠⠇⠠⠇⠠⠑⠠⠛⠠⠊⠠⠃⠠⠇⠠⠑]</td>
+        </tr>
+        <tr>
+          <td class="align-left">⠠⠋⠥⠇⠇⠠⠧⠠⠇⠠⠍</td>
+          <td class="align-left">⠼⠊⠑⠲⠋%</td>
+          <td class="align-left">⠼⠊⠃⠚⠍⠎</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</figure><p class="flow-p" id="blk-p3_end">⠠⠗⠑⠎⠥⠇⠞⠎ ⠙⠑⠍⠕⠝⠎⠞⠗⠁⠞⠑ ⠞⠓⠁⠞ ⠙⠑⠞⠑⠗⠍⠊⠝⠊⠎⠞⠊⠉ ⠏⠕⠎⠞⠤⠏⠗⠕⠉⠑⠎⠎⠊⠝⠛ ⠉⠥⠞⠎ ⠓⠁⠇⠇⠥⠉⠊⠝⠁⠞⠊⠕⠝ ⠗⠁⠞⠑⠎ ⠞⠕ ⠵⠑⠗⠕⠲</p></div></article>
+<section class="zone-band zone-footer" data-zone="footer">  <div class="zone-bar"><span class="zone-pill pill-footer">STRIPPED FOOTERS &amp; PAGE NUMBERS</span>  <span class="meta-badge">3 total stripped</span></div>  <div class="strip-list"><div class="strip-item"><span class="page-chip page-chip-footer">page #</span> ⠠⠏⠁⠛⠑ ⠼⠁ ⠕⠋ ⠼⠉, ⠠⠏⠁⠛⠑ ⠼⠃ ⠕⠋ ⠼⠉, ⠠⠏⠁⠛⠑ ⠼⠉ ⠕⠋ ⠼⠉</div></div></section>
+<details class="zone-band zone-warning" data-zone="warning" open>  <summary class="zone-bar" style="cursor:pointer; margin-bottom:6px;">    <span class="zone-pill pill-warning">PARSING WARNINGS</span>    <span class="meta-badge">1 item(s)</span>  </summary>  <ul class="warning-list"><li><span class="warn-kind">illegible</span> <span class="meta-badge">p.2,3</span> <code>p2_tbl1</code> Illegible table cell at row 2, col 2.</li></ul></details></div></div>
+    </main>
+  </div>
+  <script>
+    function toggleTheme() {
+      const el = document.documentElement;
+      el.setAttribute('data-theme', el.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+    function toggleZone(btn) {
+      const z = btn.getAttribute('data-target');
+      const off = btn.classList.toggle('inactive');
+      document.querySelectorAll('[data-zone="' + z + '"]').forEach(node => {
+        node.style.display = off ? 'none' : '';
+      });
+    }
+    
+function filterTableRows(input) {
+  const q = input.value.toLowerCase();
+  const fig = input.closest('figure');
+  fig.querySelectorAll('tbody tr').forEach(tr => {
+    tr.style.display = tr.innerText.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+function toggleCompactTable(btn) {
+  const tbl = btn.closest('figure').querySelector('table');
+  const on = tbl.classList.toggle('is-compact');
+  btn.textContent = on ? 'Comfortable' : 'Compact';
+}
+function _tableToMatrix(tbl) {
+  return Array.from(tbl.querySelectorAll('tr')).map(tr =>
+    Array.from(tr.querySelectorAll('th,td')).map(cell => {
+      const t = cell.innerText.replace(/\s+/g, ' ').trim();
+      return t === '∅' ? '' : t;
+    })
+  );
+}
+function _flashBtn(btn, label) {
+  const prev = btn.textContent;
+  btn.textContent = label;
+  setTimeout(() => { btn.textContent = prev; }, 1200);
+}
+function copyTableAs(btn, fmt) {
+  const tbl = btn.closest('figure').querySelector('table');
+  let out = '';
+  if (fmt === 'html') {
+    out = tbl.outerHTML.replace(/></g, '>\n<');
+  } else {
+    const rows = _tableToMatrix(tbl);
+    if (!rows.length) return;
+    const cols = Math.max(...rows.map(r => r.length));
+    const widths = Array.from({length: cols}, (_, c) =>
+      Math.max(3, ...rows.map(r => (r[c] || '').length))
+    );
+    const padRow = r => '| ' + widths.map((w, c) => (r[c] || '').replace(/\|/g, '\\|').padEnd(w)).join(' | ') + ' |';
+    const sep = '| ' + widths.map(w => '-'.repeat(w)).join(' | ') + ' |';
+    out = [padRow(rows[0]), sep, ...rows.slice(1).map(padRow)].join('\n');
+  }
+  navigator.clipboard.writeText(out).then(() => _flashBtn(btn, 'Copied!')).catch(() => alert(out));
+}
+function downloadTableCsv(btn) {
+  const tbl = btn.closest('figure').querySelector('table');
+  const rows = _tableToMatrix(tbl);
+  const esc = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const csv = rows.map(r => r.map(esc).join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8;'}));
+  a.download = 'table.csv';
+  a.click();
+}
+
+  </script>
+</body>
+</html>

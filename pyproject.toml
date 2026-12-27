@@ -1,0 +1,32 @@
+[project]
+name = "docreconstruct"
+version = "0.2.0"
+description = "Single-model Gemma 4 layout-aware document parsing, explainer, beautified tables, parallel viewer, and multilingual/Braille/code reconstruction pipeline."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.7,<3.0",
+    "pymupdf>=1.24.0",
+]
+
+[project.optional-dependencies]
+mcp = [
+    "mcp>=1.2.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+docreconstruct = "docreconstruct.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/docreconstruct"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
